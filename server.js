@@ -21,6 +21,8 @@ const UUID = (process.env.UUID || '').trim().toLowerCase();
 const WS_PATH = process.env.WS_PATH || '/ws';
 const DOMAIN_US = (process.env.DOMAIN_US || 'us-west-placeholder.up.railway.app').trim();
 const DOMAIN_SG = (process.env.DOMAIN_SG || 'singapore-placeholder.up.railway.app').trim();
+const DOMAIN_USE = (process.env.DOMAIN_USE || '').trim();
+const DOMAIN_EU = (process.env.DOMAIN_EU || '').trim();
 
 function uuidToBytes(uuid) {
   const hex = uuid.replace(/-/g, '');
@@ -52,6 +54,8 @@ const server = http.createServer((req, res) => {
     const links = [
       vlessLink(DOMAIN_US, '美国加利福尼亚机房'),
       vlessLink(DOMAIN_SG, '新加坡机房'),
+      ...(DOMAIN_USE ? [vlessLink(DOMAIN_USE, '美国东部机房')] : []),
+      ...(DOMAIN_EU ? [vlessLink(DOMAIN_EU, '欧洲机房')] : []),
     ].join('\n');
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end(Buffer.from(links, 'utf8').toString('base64'));
